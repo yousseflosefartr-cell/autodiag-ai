@@ -1,119 +1,97 @@
 const diagnosticDatabase = {
-
   P0171: {
     name: "System Too Lean",
-    arabic: "خليط فقير — هواء أكثر من الوقود",
+    arabic: "خليط فقير",
     causes: [
       "Vacuum Leak",
-      "MAF Sensor Reading Error",
-      "Low Fuel Pressure",
-      "Fuel Injector Restriction",
-      "Exhaust Leak Before O2 Sensor"
+      "MAF Sensor",
+      "Low Fuel Pressure"
     ],
     tests: [
       "Check STFT and LTFT",
-      "Inspect Vacuum Leaks",
-      "Check MAF Reading",
-      "Measure Fuel Pressure",
-      "Inspect Oxygen Sensor Data"
+      "Check for Vacuum Leaks",
+      "Measure Fuel Pressure"
     ]
   },
 
   P0300: {
     name: "Random/Multiple Cylinder Misfire",
-    arabic: "تقطيع عشوائي أو أكثر من أسطوانة",
+    arabic: "تقطيع عشوائي",
     causes: [
-      "Ignition Coil / Spark Plug Problem",
-      "Fuel Delivery Problem",
-      "Vacuum Leak",
-      "Low Compression",
-      "Crankshaft/Camshaft Signal Problem"
+      "Spark Plug / Ignition Coil",
+      "Fuel Delivery",
+      "Low Compression"
     ],
     tests: [
       "Check Misfire Counter",
       "Inspect Spark Plugs",
-      "Swap Ignition Coils",
-      "Check Fuel Pressure",
       "Perform Compression Test"
     ]
   },
 
   P0101: {
     name: "Mass Air Flow Sensor Performance",
-    arabic: "أداء حساس كتلة الهواء غير طبيعي",
+    arabic: "أداء حساس MAF غير طبيعي",
     causes: [
       "Dirty MAF Sensor",
       "Air Intake Leak",
-      "MAF Wiring Problem",
-      "Incorrect MAF Reading",
-      "Restricted Air Filter"
+      "MAF Wiring"
     ],
     tests: [
       "Inspect Air Intake",
       "Check MAF Wiring",
-      "Compare MAF Reading With RPM",
-      "Inspect Air Filter",
-      "Check Fuel Trims"
+      "Check MAF Live Data"
     ]
   },
 
   P0335: {
     name: "Crankshaft Position Sensor Circuit",
-    arabic: "مشكلة في دائرة حساس عمود الكرنك",
+    arabic: "دائرة حساس الكرنك",
     causes: [
       "Crankshaft Position Sensor",
       "Damaged Wiring",
-      "Connector Problem",
-      "Missing Power/Ground",
-      "ECU Signal Circuit"
+      "Connector Problem"
     ],
     tests: [
       "Check Sensor Power",
       "Check Ground",
-      "Check Signal While Cranking",
-      "Inspect Wiring Continuity",
-      "Check RPM During Cranking"
+      "Check Signal While Cranking"
     ]
   },
 
   P0117: {
-    name: "Engine Coolant Temperature Sensor Circuit Low",
-    arabic: "إشارة حساس حرارة المحرك منخفضة",
+    name: "Engine Coolant Temperature Sensor",
+    arabic: "حساس حرارة المحرك",
     causes: [
-      "ECT Sensor Fault",
+      "ECT Sensor",
       "Shorted Signal Wire",
-      "Connector Problem",
-      "Incorrect Sensor Resistance",
-      "ECU Input Problem"
+      "Connector Problem"
     ],
     tests: [
       "Check ECT Live Data",
-      "Compare ECT With Ambient Temperature",
       "Inspect Connector",
-      "Measure Sensor Resistance",
-      "Check Signal Voltage"
+      "Measure Sensor Resistance"
     ]
   }
-
 };
-
 
 function analyzeDTC(code) {
 
-  code = code.trim().toUpperCase();
+  const cleanCode = String(code)
+    .trim()
+    .toUpperCase();
 
-  const fault = diagnosticDatabase[code];
+  const fault = diagnosticDatabase[cleanCode];
 
   if (!fault) {
     return {
-      found: false,
-      message: "الكود غير موجود في قاعدة البيانات الحالية."
+      found: false
     };
   }
 
   return {
     found: true,
-    code: code,
+    code: cleanCode,
     name: fault.name,
     arabic: fault.arabic,
     causes: fault.causes,
