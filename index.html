@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>AutoDiag AI</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #0f172a;
+      color: white;
+      min-height: 100vh;
+    }
+
+    header {
+      padding: 25px 20px;
+      text-align: center;
+      background: #111827;
+      border-bottom: 1px solid #334155;
+    }
+
+    header h1 {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      color: #94a3b8;
+      font-size: 14px;
+    }
+
+    .container {
+      width: 92%;
+      max-width: 600px;
+      margin: 25px auto;
+    }
+
+    .card {
+      background: #1e293b;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+      border: 1px solid #334155;
+    }
+
+    .card h2 {
+      font-size: 19px;
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 7px;
+      color: #cbd5e1;
+      font-size: 14px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 13px;
+      margin-bottom: 15px;
+      border-radius: 10px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: white;
+      font-size: 15px;
+      outline: none;
+    }
+
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 12px;
+      background: #2563eb;
+      color: white;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    #result {
+      display: none;
+    }
+
+    .result-item {
+      background: #0f172a;
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 10px;
+      border-right: 4px solid #2563eb;
+    }
+
+    .warning {
+      color: #fbbf24;
+      margin-top: 15px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>🚗 AutoDiag AI</h1>
+  <p>AI Automotive Diagnostic Assistant</p>
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <h2>🚘 بيانات السيارة</h2>
+
+    <label>الشركة</label>
+    <input id="brand" placeholder="مثال: Hyundai">
+
+    <label>الموديل</label>
+    <input id="model" placeholder="مثال: Elantra">
+
+    <label>السنة</label>
+    <input id="year" type="number" placeholder="مثال: 2017">
+
+    <label>الموتور</label>
+    <input id="engine" placeholder="مثال: 1.6 MPI">
+  </div>
+
+  <div class="card">
+    <h2>🔍 بيانات العطل</h2>
+
+    <label>DTC</label>
+    <input id="dtc" placeholder="مثال: P0171">
+
+    <label>الأعراض</label>
+    <textarea id="symptoms"
+      placeholder="مثال: العربية بتنتش ولمبة Check Engine منورة"></textarea>
+
+    <label>Live Data</label>
+    <textarea id="liveData"
+      placeholder="مثال:
+STFT: +22%
+LTFT: +18%
+MAF: 2.1 g/s
+ECT: 90°C"></textarea>
+
+    <button onclick="analyze()">🔍 تحليل العطل</button>
+  </div>
+
+  <div class="card" id="result">
+
+    <h2>🧠 نتيجة التحليل</h2>
+
+    <div class="result-item">
+      <strong>🔴 الاحتمال الأول</strong>
+      <p id="cause1"></p>
+    </div>
+
+    <div class="result-item">
+      <strong>🟠 الاحتمال الثاني</strong>
+      <p id="cause2"></p>
+    </div>
+
+    <div class="result-item">
+      <strong>🟡 الاحتمال الثالث</strong>
+      <p id="cause3"></p>
+    </div>
+
+    <div class="result-item">
+      <strong>🔧 خطة الفحص</strong>
+      <p id="testPlan"></p>
+    </div>
+
+    <p class="warning">
+      ⚠️ هذه نسخة تجريبية. لا تعتمد على النتيجة وحدها في إصلاح السيارة.
+      يجب تأكيد العطل بالقياسات والفحص الفعلي.
+    </p>
+
+  </div>
+
+</div>
+
+<script>
+
+function analyze() {
+
+  const dtc = document.getElementById("dtc").value
+    .trim()
+    .toUpperCase();
+
+  const result = document.getElementById("result");
+
+  if (!dtc) {
+    alert("اكتب كود العطل أولاً");
+    return;
+  }
+
+  result.style.display = "block";
+
+  /*
+    Diagnostic database مؤقتة.
+    هنستبدلها بمحرك AI حقيقي بعدين.
+  */
+
+  if (dtc === "P0171") {
+
+    document.getElementById("cause1").innerText =
+      "Vacuum Leak / دخول هواء زائد للمحرك";
+
+    document.getElementById("cause2").innerText =
+      "MAF Sensor Reading غير صحيحة";
+
+    document.getElementById("cause3").innerText =
+      "ضعف ضغط الوقود أو مشكلة في نظام Fuel Delivery";
+
+    document.getElementById("testPlan").innerText =
+      "1. افحص Vacuum Leak. " +
+      "2. راقب STFT و LTFT. " +
+      "3. افحص قراءة MAF. " +
+      "4. قِس Fuel Pressure.";
+
+  } else {
+
+    document.getElementById("cause1").innerText =
+      "سيتم تحليل الكود بواسطة قاعدة البيانات.";
+
+    document.getElementById("cause2").innerText =
+      "نحتاج إلى بيانات السيارة والأعراض وLive Data.";
+
+    document.getElementById("cause3").innerText =
+      "سيتم إضافة Diagnostic Decision Tree لهذا الكود.";
+
+    document.getElementById("testPlan").innerText =
+      "النسخة الحالية Prototype. المرحلة القادمة ستكون ربط قاعدة بيانات الأعطال ومحرك AI.";
+  }
+}
+
+</script>
+
+</body>
+  </html>
