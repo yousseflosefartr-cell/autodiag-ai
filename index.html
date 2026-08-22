@@ -247,6 +247,59 @@ ECT: 90°C"></textarea>
     diagnosis.tests.join(" → ");
   }
 
-<script src="app.js"></script>
+<scri<script src="app.js"></script>
+
+<script>
+function analyze() {
+
+  const dtcInput = document.getElementById("dtc");
+  const result = document.getElementById("result");
+
+  const dtc = dtcInput.value.trim().toUpperCase();
+
+  if (!dtc) {
+    alert("اكتب كود العطل أولاً");
+    return;
+  }
+
+  if (typeof analyzeDTC !== "function") {
+    alert("خطأ: ملف app.js لم يتم تحميله");
+    return;
+  }
+
+  const diagnosis = analyzeDTC(dtc);
+
+  result.style.display = "block";
+
+  if (!diagnosis.found) {
+
+    document.getElementById("cause1").innerText =
+      "الكود غير موجود في قاعدة البيانات الحالية.";
+
+    document.getElementById("cause2").innerText =
+      "سيتم إضافة هذا الكود لاحقًا.";
+
+    document.getElementById("cause3").innerText =
+      "يمكن لاحقًا استخدام AI لتحليل الأكواد غير المعروفة.";
+
+    document.getElementById("testPlan").innerText =
+      "اجمع DTC + Symptoms + Live Data لإجراء تشخيص أدق.";
+
+    return;
+  }
+
+  document.getElementById("cause1").innerText =
+    diagnosis.causes[0] || "غير متوفر";
+
+  document.getElementById("cause2").innerText =
+    diagnosis.causes[1] || "غير متوفر";
+
+  document.getElementById("cause3").innerText =
+    diagnosis.causes[2] || "غير متوفر";
+
+  document.getElementById("testPlan").innerText =
+    diagnosis.tests.join(" → ");
+}
+</script>
 </body>
   </html>
