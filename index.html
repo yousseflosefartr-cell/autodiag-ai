@@ -200,7 +200,7 @@ ECT: 90°C"></textarea>
 
 <script>
 
-function analyze() {
+  function analyze() {
 
   const dtc = document.getElementById("dtc").value
     .trim()
@@ -213,47 +213,40 @@ function analyze() {
     return;
   }
 
+  const diagnosis = analyzeDTC(dtc);
+
   result.style.display = "block";
 
-  /*
-    Diagnostic database مؤقتة.
-    هنستبدلها بمحرك AI حقيقي بعدين.
-  */
-
-  if (dtc === "P0171") {
+  if (!diagnosis.found) {
 
     document.getElementById("cause1").innerText =
-      "Vacuum Leak / دخول هواء زائد للمحرك";
+      "الكود غير موجود حاليًا في قاعدة البيانات.";
 
     document.getElementById("cause2").innerText =
-      "MAF Sensor Reading غير صحيحة";
+      "سنضيف هذا الكود في الإصدارات القادمة.";
 
     document.getElementById("cause3").innerText =
-      "ضعف ضغط الوقود أو مشكلة في نظام Fuel Delivery";
+      "يمكن لاحقًا تحليل الكود باستخدام AI.";
 
     document.getElementById("testPlan").innerText =
-      "1. افحص Vacuum Leak. " +
-      "2. راقب STFT و LTFT. " +
-      "3. افحص قراءة MAF. " +
-      "4. قِس Fuel Pressure.";
+      "ابدأ بجمع بيانات السيارة وLive Data والأعراض.";
 
-  } else {
-
-    document.getElementById("cause1").innerText =
-      "سيتم تحليل الكود بواسطة قاعدة البيانات.";
-
-    document.getElementById("cause2").innerText =
-      "نحتاج إلى بيانات السيارة والأعراض وLive Data.";
-
-    document.getElementById("cause3").innerText =
-      "سيتم إضافة Diagnostic Decision Tree لهذا الكود.";
-
-    document.getElementById("testPlan").innerText =
-      "النسخة الحالية Prototype. المرحلة القادمة ستكون ربط قاعدة بيانات الأعطال ومحرك AI.";
+    return;
   }
-}
 
-</script>
+  document.getElementById("cause1").innerText =
+    diagnosis.causes[0];
 
+  document.getElementById("cause2").innerText =
+    diagnosis.causes[1];
+
+  document.getElementById("cause3").innerText =
+    diagnosis.causes[2];
+
+  document.getElementById("testPlan").innerText =
+    diagnosis.tests.join(" → ");
+  }
+
+<script src="app.js"></script>
 </body>
   </html>
